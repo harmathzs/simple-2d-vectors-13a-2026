@@ -1,4 +1,7 @@
 public class SimpleVector2D implements ISimpleVector2D {
+    private double x;
+    private double y;
+
     /**
      * Returns the x-coordinate of the vector.
      *
@@ -6,7 +9,7 @@ public class SimpleVector2D implements ISimpleVector2D {
      */
     @Override
     public double getX() {
-        return 0;
+        return x;
     }
 
     /**
@@ -16,7 +19,7 @@ public class SimpleVector2D implements ISimpleVector2D {
      */
     @Override
     public double getY() {
-        return 0;
+        return y;
     }
 
     /**
@@ -26,7 +29,7 @@ public class SimpleVector2D implements ISimpleVector2D {
      */
     @Override
     public void setX(double x) {
-
+        this.x = x;
     }
 
     /**
@@ -36,7 +39,32 @@ public class SimpleVector2D implements ISimpleVector2D {
      */
     @Override
     public void setY(double y) {
+        this.y = y;
+    }
 
+    private void setAllCoordinates(double x, double y) {
+        setX(x);
+        setY(y);
+    }
+
+    public SimpleVector2D(double x, double y) {
+        setAllCoordinates(x, y);
+    }
+
+    public SimpleVector2D() {
+        setAllCoordinates(0, 0);
+    }
+
+    public ISimpleVector2D parse(String s) {
+        String[] split = s.split(",");
+        setX(Double.parseDouble(split[0].trim()));
+        setY(Double.parseDouble(split[1].trim()));
+
+        return this;
+    }
+
+    public SimpleVector2D(String s) {
+        parse(s);
     }
 
     /**
@@ -205,6 +233,49 @@ public class SimpleVector2D implements ISimpleVector2D {
      */
     @Override
     public ISimpleVector2D perpendicular() {
+        return null;
+    }
+
+    /**
+     * Factory method to create a new vector instance with the specified x and y coordinates.
+     *
+     * @param x the x-coordinate
+     * @param y the y-coordinate
+     * @return a new vector instance
+     * @implNote Then you can use the factory method to create a new vector instance with the specified x and y coordinates like .of(3, 4) to create a vector (3, 4).
+     */
+    static ISimpleVector2D of(double x, double y) {
+        // TODO: Implement the factory method to create a new vector instance
+        return null;
+    }
+
+    /**
+     * Returns a singleton instance of the zero vector (0, 0).
+     *
+     * @return the zero vector
+     */
+    static ISimpleVector2D ZERO() {
+        // The ZERO vector as a singleton instance
+        return new SimpleVector2D();
+    }
+
+    /**
+     * Returns a singleton instance of the i unit vector (1, 0).
+     *
+     * @return the unit vector
+     */
+    static ISimpleVector2D I() {
+        // TODO: Implement the I vector as a singleton instance
+        return null;
+    }
+
+    /**
+     * Returns a singleton instance of the j unit vector (0, 1).
+     *
+     * @return the unit vector
+     */
+    static ISimpleVector2D J() {
+        // TODO: Implement the J vector as a singleton instance
         return null;
     }
 }
