@@ -2,6 +2,11 @@ public class SimpleVector2D implements ISimpleVector2D {
     private double x;
     private double y;
 
+    @Override
+    public String toString() {
+        return String.format("(%.2f; %.2f)", getX(), getY());
+    }
+
     /**
      * Returns the x-coordinate of the vector.
      *
@@ -85,7 +90,9 @@ public class SimpleVector2D implements ISimpleVector2D {
      */
     @Override
     public ISimpleVector2D add(ISimpleVector2D other) {
-        return null;
+        setX(getX() + other.getX());
+        setY(getY() + other.getY());
+        return this;
     }
 
     /**

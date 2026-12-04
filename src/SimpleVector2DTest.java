@@ -13,4 +13,15 @@ public class SimpleVector2DTest {
         Assert.assertEquals(3.0, b.getX(), DELTA);
         Assert.assertEquals(4.0, b.getY(), DELTA);
     }
+
+    @Test
+    public void testAdd() {
+        SimpleVector2D a = new SimpleVector2D(1, 2);
+        SimpleVector2D b = new SimpleVector2D(3, 4);
+
+        SimpleVector2D c = (SimpleVector2D) a.add(b);
+
+        Assert.assertEquals(4, c.getX(), DELTA);
+        Assert.assertEquals(6, c.getY(), DELTA);
+    }
 }
